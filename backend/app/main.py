@@ -1,4 +1,6 @@
+from backend.models.diagnose_items import DiagnoseItems
 from fastapi import FastAPI
+
 
 app = FastAPI()
 
@@ -7,10 +9,7 @@ app = FastAPI()
 async def root():
     return {"message": "Hello World"}
 
-@app.post("/diagnose")
-async def diagnose():
-    return {"Diagnosis" : 1}
-
 @app.get("/diagnose")
-async def diagnose():
-    return {"Diagnosis" : 1}
+async def diagnose(item: DiagnoseItems):
+    print(item)
+    return {}
