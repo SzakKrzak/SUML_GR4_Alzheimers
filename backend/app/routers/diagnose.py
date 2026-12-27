@@ -1,13 +1,13 @@
 from fastapi import APIRouter
 
 from backend.models.diagnose_response import DiagnoseResponse
-from backend.models.diagnose_items import DiagnoseItems
+from backend.models.patient_input import PatientInput
 
 router = APIRouter()
 
 
-@router.post("/diagnose/", tags=["diagnose"], response_model=DiagnoseResponse)
-async def diagnose(items: DiagnoseItems):
+@router.post("/predict/", tags=["diagnose"], response_model=DiagnoseResponse)
+async def diagnose(items: PatientInput):
     return DiagnoseResponse(
         diagnosis=1
     )
