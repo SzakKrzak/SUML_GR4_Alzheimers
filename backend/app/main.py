@@ -1,15 +1,20 @@
-from backend.models.diagnose_items import DiagnoseItems
 from fastapi import FastAPI
 
+from backend.app.routers import diagnose
 
-app = FastAPI()
+app = FastAPI(
+    telemetry={
+        "tracing": False,
+        "exclude": lambda scope: scope["path"] == "/health",
+    }
+)
 
+app.include_router(diagnose.router)
 
 @app.get("/")
 async def root():
-    return {"message": "Hello World"}
-
-@app.get("/diagnose")
-async def diagnose(item: DiagnoseItems):
-    print(item)
     return {}
+
+@app.get("/health", tags=["health"])
+async def health_check():
+    return {"status": "ok"}
